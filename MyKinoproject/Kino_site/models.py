@@ -97,7 +97,7 @@ class Moments (models.Model):
 class Rating(models.Model):
     user = models.ForeignKey(Userprofile, on_delete=models. CASCADE)
     movie = models.ForeignKey(Movie, on_delete=models. CASCADE, related_name='ratings')
-    parent = models.ForeignKey('self', on_delete=models.CASCADE, null=True, blank=True)
+    parent = models.ForeignKey('Movie', on_delete=models.CASCADE, null=True, blank=True)
     stars = models.PositiveIntegerField(choices=[(i, str(i))for i in range (1, 11)])
     text = models.TextField()
     created_date = models.DateTimeField(auto_now_add=True)
